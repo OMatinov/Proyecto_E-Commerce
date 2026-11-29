@@ -103,6 +103,12 @@ export function SesionProvider({ children }) {
     }
   }, []);
 
+  // true si el usuario tiene alguno de los roles dados: tieneRol(["Administrador", "Vendedor"]) o tieneRol("Cliente").
+  const tieneRol = useCallback(
+    (roles) => usuario !== null && [].concat(roles ?? []).includes(usuario.tipoUsuario),
+    [usuario]
+  );
+
   const valor = useMemo(
     () => ({
       usuario,
@@ -111,6 +117,7 @@ export function SesionProvider({ children }) {
       esAdmin: usuario?.tipoUsuario === "Administrador",
       esVendedor: usuario?.tipoUsuario === "Vendedor",
       esCliente: usuario?.tipoUsuario === "Cliente",
+      tieneRol,
       iniciarSesion,
       cerrarSesion,
       registrar,
@@ -118,7 +125,7 @@ export function SesionProvider({ children }) {
       actualizarPerfil,
       cambiarClave
     }),
-    [usuario, cargandoSesion, iniciarSesion, cerrarSesion, registrar, recargarUsuario, actualizarPerfil, cambiarClave]
+    [usuario, cargandoSesion, tieneRol, iniciarSesion, cerrarSesion, registrar, recargarUsuario, actualizarPerfil, cambiarClave]
   );
 
   return <SesionContext.Provider value={valor}>{children}</SesionContext.Provider>;

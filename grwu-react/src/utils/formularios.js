@@ -127,7 +127,7 @@ export function validarPerfil(d) {
   return errores;
 }
 
-// Paso 2 de "Recuperar contraseña": nueva clave y confirmación.
+// Cambio de contraseña (AdminPerfil): nueva clave y confirmación.
 export function validarNuevaClave({ clave, clave2 }) {
   const errores = {};
   const v = validarPassword(clave);

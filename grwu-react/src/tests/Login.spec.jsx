@@ -6,15 +6,16 @@ import auth from "../services/auth.js";
 import { limpiarTokens } from "../services/tokenStore.js";
 import { ADMIN, CLIENTE, VENDEDOR, errorApi, errorDeRed } from "./apoyo.jsx";
 
-function montar() {
+function montar(entrada = "/login") {
   return render(
     <SesionProvider>
-      <MemoryRouter initialEntries={["/login"]}>
+      <MemoryRouter initialEntries={[entrada]}>
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/" element={<h1>Página de inicio</h1>} />
           <Route path="/admin" element={<h1>Panel admin</h1>} />
-          <Route path="/admin/ordenes" element={<h1>Órdenes admin</h1>} />
+          <Route path="/admin/productos" element={<h1>Productos admin</h1>} />
+          <Route path="/checkout" element={<h1>Checkout</h1>} />
           <Route path="/registro" element={<h1>Registro</h1>} />
         </Routes>
       </MemoryRouter>
@@ -85,11 +86,18 @@ describe("Login", () => {
     expect(await screen.findByText("Panel admin")).toBeTruthy();
   });
 
-  it("un vendedor va directo a Órdenes (no tiene acceso al dashboard)", async () => {
+  it("un vendedor aterriza en Productos (no tiene acceso al dashboard)", async () => {
     spyOn(auth, "login").and.resolveTo(VENDEDOR);
     montar();
     completar("matias.fuentes@duoc.cl", "1234");
-    expect(await screen.findByText("Órdenes admin")).toBeTruthy();
+    expect(await screen.findByText("Productos admin")).toBeTruthy();
+  });
+
+  it("si un guard dejó la ruta de origen en el estado, vuelve a ella tras iniciar sesión", async () => {
+    spyOn(auth, "login").and.resolveTo(CLIENTE);
+    montar({ pathname: "/login", state: { from: { pathname: "/checkout" } } });
+    completar("javiera.contreras@gmail.com", "1234");
+    expect(await screen.findByText("Checkout")).toBeTruthy();
   });
 
   it("deshabilita el botón mientras espera la respuesta", async () => {
