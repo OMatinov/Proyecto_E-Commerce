@@ -19,6 +19,8 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.transaction.annotation.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.LinkedHashMap;
 
 import java.time.Instant;
@@ -32,6 +34,8 @@ import java.util.stream.Collectors;
 
 @Service
 public class BoletaServiceImpl implements BoletaService {
+
+    private static final Logger log = LoggerFactory.getLogger(BoletaServiceImpl.class);
 
     private final BoletaRepository boletaRepository;
     private final RestTemplate restTemplate;
@@ -142,6 +146,7 @@ public class BoletaServiceImpl implements BoletaService {
             try {
                 descontarStock(detalles);
             } catch (Exception e) {
+                log.warn("Fallo al descontar stock al pagar {}: {}", boleta.getId(), e.toString());
                 boleta.setEstado("rechazada");
                 boleta.setMotivoRechazo("Stock agotado al momento de procesar el pago.");
                 boletaRepository.save(boleta);
@@ -411,6 +416,7 @@ public class BoletaServiceImpl implements BoletaService {
             try {
                 restTemplate.exchange(url, HttpMethod.PATCH, new HttpEntity<>(cuerpo, headers), Void.class);
             } catch (RestClientException e) {
+                log.warn("PATCH stock {} en {} fallo: {}", detalle.getProductoId(), url, e.toString());
                 throw new ResponseStatusException(HttpStatus.CONFLICT,
                         "Fallo al descontar stock de " + detalle.getProductoId(), e);
             }
