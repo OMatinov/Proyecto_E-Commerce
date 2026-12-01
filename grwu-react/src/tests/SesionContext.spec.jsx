@@ -186,6 +186,17 @@ describe("SesionContext", () => {
     expect(estado()).toBe("Renovada");
   });
 
+  it("tieneRol acepta un rol o una lista y es falso sin sesión", async () => {
+    spyOn(auth, "login").and.resolveTo(VENDEDOR);
+    montar();
+    expect(ctx.tieneRol("Vendedor")).toBeFalse();
+    await act(async () => { await ctx.iniciarSesion("matias.fuentes@duoc.cl", "1234"); });
+    expect(ctx.tieneRol("Vendedor")).toBeTrue();
+    expect(ctx.tieneRol(["Administrador", "Vendedor"])).toBeTrue();
+    expect(ctx.tieneRol(["Administrador"])).toBeFalse();
+    expect(ctx.tieneRol()).toBeFalse();
+  });
+
   it("useSesion fuera del proveedor lanza un error claro", () => {
     spyOn(console, "error"); // React registra el error del render
     expect(() => render(<Sonda />)).toThrowError(/SesionProvider/);

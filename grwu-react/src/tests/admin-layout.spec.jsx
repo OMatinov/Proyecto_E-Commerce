@@ -1,13 +1,11 @@
 // admin-layout.spec.jsx - Se prueba el menú de AdminLayout según el rol:
 // el Vendedor ve solo Órdenes y Productos; el Administrador ve todo.
+// La sesión se restaura de forma asíncrona, por eso se espera con findBy*. Servicios mockeados con apoyo.jsx.
 import { render, screen, cleanup } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import AdminLayout from "../components/AdminLayout.jsx";
-import { SesionProvider, CLAVE_SESION } from "../context/SesionContext.jsx";
-import { guardar, borrar } from "../data/storage.js";
-
-const RUN_ADMIN = "190110222";      // Camila Olmedo (Administrador, semilla)
-const RUN_VENDEDOR = "888888888";   // César Muñoz (Vendedor, semilla)
+import { SesionProvider } from "../context/SesionContext.jsx";
+import { ADMIN, VENDEDOR, conSesion, sinSesion } from "./apoyo.jsx";
 
 function montar(rutaInicial) {
   return render(
@@ -33,19 +31,20 @@ const noVer = (etiqueta) => expect(screen.queryByText(new RegExp(etiqueta))).toB
 
 afterEach(() => {
   cleanup();
-  borrar(CLAVE_SESION);
+  sinSesion();
 });
 
-it("El Vendedor ve solo Órdenes y Productos en el menú", () => {
-  guardar(CLAVE_SESION, RUN_VENDEDOR);
+it("AdminLayout: el Vendedor ve solo Órdenes y Productos en el menú", async () => {
+  conSesion(VENDEDOR);
   montar("/admin/ordenes");
-  ver("Órdenes");
+  expect(await screen.findByText(/Órdenes/)).toBeTruthy();
   ver("Productos");
   ["Dashboard", "Categorías", "Usuarios", "Reportes", "Blogs", "Contactos", "Perfil"].forEach(noVer);
 });
 
-it("El Administrador ve todos los enlaces del menú", () => {
-  guardar(CLAVE_SESION, RUN_ADMIN);
+it("AdminLayout: el Administrador ve todos los enlaces del menú", async () => {
+  conSesion(ADMIN);
   montar("/admin/ordenes");
-  ["Dashboard", "Órdenes", "Productos", "Categorías", "Usuarios", "Reportes", "Blogs", "Contactos", "Perfil"].forEach(ver);
+  expect(await screen.findByText(/Dashboard/)).toBeTruthy();
+  ["Órdenes", "Productos", "Categorías", "Usuarios", "Reportes", "Blogs", "Contactos", "Perfil"].forEach(ver);
 });
