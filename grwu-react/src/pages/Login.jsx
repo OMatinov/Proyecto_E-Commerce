@@ -2,18 +2,21 @@
 // Autor: César
 //
 // Estado propio: valores del formulario, errores por campo, error general (credenciales) y "enviando".
-// Al entrar bien: Administrador -> panel (rutaAdmin), Vendedor -> órdenes (rutaVendedor), Cliente -> tienda (rutaInicio).
-// El Vendedor no tiene acceso al dashboard, por eso va directo a Órdenes.
+// Al entrar bien: Administrador -> panel (rutaAdmin), Vendedor -> productos (rutaVendedor), Cliente -> tienda (rutaInicio).
+// El Vendedor no tiene acceso al dashboard, por eso aterriza en Productos (decisión D8).
+// Si un guard mandó al visitante a /login guardando la ruta de origen (location.state.from), vuelve a ella
+// (p. ej. un visitante que intentó pagar vuelve al checkout).
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import CampoFormulario from "../components/CampoFormulario.jsx";
 import { useSesion } from "../context/SesionContext.jsx";
 import { validarLogin } from "../utils/formularios.js";
 
-export default function Login({ rutaInicio = "/", rutaAdmin = "/admin", rutaVendedor = "/admin/ordenes" }) {
+export default function Login({ rutaInicio = "/", rutaAdmin = "/admin", rutaVendedor = "/admin/productos" }) {
   const { iniciarSesion } = useSesion();
   const navigate = useNavigate();
+  const location = useLocation();
   const [valores, setValores] = useState({ correo: "", clave: "" });
   const [errores, setErrores] = useState({});
   const [errorGeneral, setErrorGeneral] = useState("");
@@ -35,6 +38,12 @@ export default function Login({ rutaInicio = "/", rutaAdmin = "/admin", rutaVend
     setEnviando(false);
     if (!resultado.ok) {
       setErrorGeneral(resultado.mensaje);
+      return;
+    }
+    const origen = location.state?.from;
+    const rutaOrigen = typeof origen === "string" ? origen : origen?.pathname;
+    if (rutaOrigen && rutaOrigen !== "/login") {
+      navigate(rutaOrigen, { replace: true });
       return;
     }
     const tipo = resultado.usuario.tipoUsuario;
