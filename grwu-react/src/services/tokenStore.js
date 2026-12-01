@@ -1,3 +1,10 @@
+// tokenStore.js - Almacén de tokens de la sesión (archivo nuevo).
+// Autor: César
+//
+// El access token vive SOLO en memoria (se pierde al recargar la página, a propósito:
+// al recargar, SesionContext pide uno nuevo con el refresh token).
+// El refresh token se guarda en localStorage porque debe sobrevivir a la recarga.
+
 const CLAVE_REFRESH = "GRWU_RefreshToken";
 
 let accessToken = null;

@@ -1,16 +1,20 @@
 // Checkout.jsx - Vista "Carrito de compra / datos de entrega" (paso de pago).
+<<<<<<< HEAD
+// Autor: César (conectado a ms-boletas por Katerine; manejo de sesión y errores por César)
+=======
 // Autor: César (modificado por Katerine para conectar con ms-boletas)
+>>>>>>> 2daae4278814af8fc303cf0d34463c77d8af70dc
 //
 // Flujo al presionar "Pagar ahora":
 //   1. validarCheckout()  -> errores por campo
-//   2. procesarPago()     -> aprobado / rechazado (simulado)
-//   3. crearOrden()       -> se guarda SIEMPRE (pagada o rechazada)
-//   4. aprobado -> vacía el carrito y va a /pago-correcto/:id
-//      rechazado -> conserva el carrito y va a /pago-error/:id
-// Si hay sesión iniciada, los datos del cliente y la dirección vienen prellenados.
+//   2. POST /api/v1/boletas (ms-boletas) -> valida stock, procesa el pago simulado y guarda la boleta
+//   3. pagada    -> vacía el carrito y va a /pago-correcto/:id
+//      rechazada -> conserva el carrito y va a /pago-error/:id
+//      error     -> 401 sesión vencida, 403 no es Cliente, 409 stock agotado: se muestra en pantalla
+// La ruta exige rol Cliente (RutaPorRol); los datos del cliente y la dirección vienen prellenados.
 
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import CampoFormulario from "../components/CampoFormulario.jsx";
 import MensajeVacio from "../components/MensajeVacio.jsx";
 import TablaItems from "../components/TablaItems.jsx";
@@ -22,8 +26,14 @@ import { COSTO_ENVIO_PREMIUM, formatearCLP } from "../data/carritoData.js";
 import { METODOS_PAGO } from "../services/pago.js";
 import { validarCheckout } from "../utils/formularios.js";
 
+<<<<<<< HEAD
+import { aSolicitudBoleta } from "../services/adapters.js";
+import boletasService from "../services/boletas.js";
+import { normalizarError } from "../services/errores.js";
+=======
 // IMPORTAMOS AXIOS
 import api from "../services/api.js";
+>>>>>>> 2daae4278814af8fc303cf0d34463c77d8af70dc
 
 function valoresIniciales(usuario) {
   return {
@@ -52,6 +62,10 @@ export default function Checkout() {
   const [valores, setValores] = useState(() => valoresIniciales(usuario));
   const [errores, setErrores] = useState({});
   const [cargando, setCargando] = useState(false); // Para deshabilitar el botón mientras carga
+<<<<<<< HEAD
+  const [errorEnvio, setErrorEnvio] = useState("");
+=======
+>>>>>>> 2daae4278814af8fc303cf0d34463c77d8af70dc
 
   if (items.length === 0) {
     return (
@@ -68,13 +82,38 @@ export default function Checkout() {
     else setValores({ ...valores, [name]: value });
   };
 
+<<<<<<< HEAD
+=======
   // AQUÍ ESTÁ LA MAGIA: Ahora es una función asíncrona que llama a la API
+>>>>>>> 2daae4278814af8fc303cf0d34463c77d8af70dc
   const manejarEnvio = async (e) => {
     e.preventDefault();
     const erroresNuevos = validarCheckout(valores);
     setErrores(erroresNuevos);
     if (Object.keys(erroresNuevos).length > 0) return;
 
+<<<<<<< HEAD
+    setErrorEnvio("");
+    setCargando(true);
+
+    try {
+      // ms-boletas toma el RUN del token (no del body) y recalcula precios y totales con el catálogo.
+      const boleta = await boletasService.crear(aSolicitudBoleta({ items, valores }));
+
+      if (boleta.estado === "pagada") {
+        vaciar();
+        navigate(`/pago-correcto/${boleta.id}`);
+      } else {
+        // Pago rechazado por la pasarela: se conserva el carrito y se permite reintentar.
+        navigate(`/pago-error/${boleta.id}`, { state: { motivo: boleta.motivoRechazo } });
+      }
+    } catch (error) {
+      const { mensaje, status, errores } = normalizarError(error);
+      if (status === 400 && errores) setErrores(errores);
+      if (status === 401) setErrorEnvio("Tu sesión expiró. Inicia sesión de nuevo para pagar.");
+      else if (status === 403) setErrorEnvio("Tu cuenta no puede realizar compras: solo los clientes pueden pagar.");
+      else setErrorEnvio(mensaje); // 409 stock agotado, 404 producto, 503 catálogo caído, red, etc.
+=======
     // Si no hay usuario logueado, no dejamos comprar (Regla de negocio EV3)
     if (!usuario) {
       alert("Debes iniciar sesión para poder pagar.");
@@ -128,6 +167,7 @@ export default function Checkout() {
       } else {
         alert("Hubo un problema al procesar tu compra. Intenta nuevamente.");
       }
+>>>>>>> 2daae4278814af8fc303cf0d34463c77d8af70dc
     } finally {
       setCargando(false);
     }
@@ -140,11 +180,7 @@ export default function Checkout() {
   return (
     <main className="container py-4">
       <h1 className="h3 mb-3">Finalizar compra</h1>
-      {!usuario && (
-        <div className="alert alert-info">
-          ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link> y completaremos tus datos automáticamente.
-        </div>
-      )}
+      {errorEnvio && <div className="alert alert-danger" role="alert">{errorEnvio}</div>}
       <form onSubmit={manejarEnvio} noValidate>
         <div className="row g-4">
           <div className="col-lg-7">

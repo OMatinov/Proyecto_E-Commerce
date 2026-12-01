@@ -25,7 +25,7 @@ api.interceptors.request.use(
 // Refresh compartido: si varias peticiones fallan con 401 a la vez, se hace un solo refresh.
 let refrescando = null;
 
-function refrescarTokens() {
+export function refrescarTokens() {
   if (!refrescando) {
     const refreshToken = getRefreshToken();
     if (!refreshToken) return Promise.reject(new Error('Sin refresh token'));
