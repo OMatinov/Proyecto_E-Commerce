@@ -142,6 +142,7 @@ const AdminReportes = () => {
                 descripcion="Gráfico de barras con las ventas por mes"
                 etiquetas={reporte.porMes.etiquetas}
                 valores={reporte.porMes.valores}
+                valorMaximo={META_MENSUAL}
                 mensajeVacio="Aún no hay ventas para graficar por mes."
               />
             </div>

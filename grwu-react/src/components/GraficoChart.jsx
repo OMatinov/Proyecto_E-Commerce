@@ -34,7 +34,7 @@ const colorDe = (i, alfa) => {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alfa})`;
 };
 
-export default function GraficoChart({ tipo = "bar", etiquetas, valores, titulo, descripcion, mensajeVacio = "Aún no hay datos para mostrar." }) {
+export default function GraficoChart({ tipo = "bar", etiquetas, valores, titulo, descripcion, valorMaximo, mensajeVacio = "Aún no hay datos para mostrar." }) {
   const canvasRef = useRef(null);
   const hayDatos = valores.length > 0;
 
@@ -67,7 +67,15 @@ export default function GraficoChart({ tipo = "bar", etiquetas, valores, titulo,
               }
             }
           },
-          scales: esTorta ? {} : { y: { beginAtZero: true, ticks: { callback: (v) => "$" + Number(v).toLocaleString("es-CL") } } }
+          scales: esTorta ? {} : {
+            y: {
+              beginAtZero: true,
+              // Techo del eje (p. ej. la meta mensual). Se usa suggestedMax para no
+              // recortar un mes que llegue a superar la meta.
+              ...(valorMaximo ? { suggestedMax: valorMaximo } : {}),
+              ticks: { callback: (v) => "$" + Number(v).toLocaleString("es-CL") }
+            }
+          }
         }
       });
     } catch (error) {
@@ -78,7 +86,7 @@ export default function GraficoChart({ tipo = "bar", etiquetas, valores, titulo,
 
     // En entornos sin canvas (pruebas en Node) chart.js no crea el gráfico; no hay nada que destruir.
     return () => { if (grafico.ctx) grafico.destroy(); };
-  }, [tipo, etiquetas, valores, titulo, hayDatos]);
+  }, [tipo, etiquetas, valores, titulo, valorMaximo, hayDatos]);
 
   if (!hayDatos) return <p className="text-muted small mb-0">{mensajeVacio}</p>;
 
