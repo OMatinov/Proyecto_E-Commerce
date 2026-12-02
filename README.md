@@ -161,38 +161,37 @@ La carpeta `coverage/` se regenera en cada corrida y no se sube al repositorio.
 
 ---
 
-## 💾 Base de Datos (Simulada en JS)
+## 💾 Datos: API y localStorage
 
-Los datos se almacenan en el navegador mediante `localStorage`, gestionados por archivos en `src/data/`.
+En la EV3 los datos de negocio viven en MySQL y se consumen por API REST a través de `src/services/`:
 
-### Estructura de Producto (`productosData.js`)
-```javascript
-{
-  id: "p-001",
-  nombre: "Polerón Oversize Negra",
-  categoria: "polerones",
-  genero: "unisex",
-  precio: 24990,
-  precioOriginal: 34990,
-  oferta: 28, // %
-  stock: 18,
-  imagen: "public/img/mujer/poleron-negra.png"
-}
-```
+- **Productos y categorías:** `ms-catalogo` (`/api/v1/productos`, `/api/v1/categorias`).
+- **Boletas:** `ms-boletas` (`/api/v1/boletas`); el backend recalcula subtotal, envío, total y stock.
+- **Usuarios y sesión:** `ms-usuarios` (`/api/v1/auth`, `/api/v1/usuarios`).
 
-### Estructura de Orden (`ordenesData.js`)
+`localStorage` queda solo para datos no sensibles: el refresh token, el carrito (`GRWU_Cart`), los blogs (`grwu_blogs`) y los contactos (`grwu_contactos`). Usuarios, productos, categorías y boletas nunca se guardan ahí.
+
+### Estructura de una boleta (respuesta de `ms-boletas`)
 ```javascript
 {
   id: "ORD-20260001",
+  numero: 20260001,
+  fecha: "2026-11-17T10:30:00Z",
+  usuarioRun: "20555899-3",
   cliente: { nombre, apellidos, correo },
-  items: [{ id, nombre, precio, imagen, qty }],
+  direccion: { calle, departamento, indicaciones, region, comuna },
+  items: [{ productoId: "p-001", nombre, imagen, categoria, precioUnitario, cantidad, subtotal }],
   subtotal: 24990,
   envio: 0,
   total: 24990,
-  estado: "pagada", // pagada, rechazada, enviada, etc.
-  fecha: "2026-08-30T..."
+  despacho: "estandar", // estandar | premium
+  metodoPago: "credito", // credito | debito | transferencia
+  estado: "pagada", // pagada | rechazada | enviada | entregada | cancelada
+  motivoRechazo: null
 }
 ```
+
+Los componentes siguen viendo cada ítem con `qty` y `precio`: `src/services/adapters.js` traduce `cantidad`/`precioUnitario` de la API al formato del carrito.
 
 ---
 
