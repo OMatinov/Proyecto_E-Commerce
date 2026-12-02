@@ -9,7 +9,24 @@ import { Chart, registerables } from "chart.js";
 
 Chart.register(...registerables);
 
-const PALETA = ["#0d6efd", "#ff6384", "#ffcd56", "#20c9c9", "#9966ff", "#ff9f40", "#6c757d"];
+// Paleta de 12 colores distintos: los tres primeros son los de la marca GRWU y el resto
+// son tonos separados en matiz y luminosidad para que dos porciones vecinas nunca se
+// confundan. Con 12 hay margen suficiente para no repetir color aunque el informe
+// muestre todas las categorías del catálogo.
+const PALETA = [
+  "#4B1D5A", // morado (primario)
+  "#244FA4", // azul (secundario)
+  "#02756D", // verde azulado (acento)
+  "#E5A13A", // ámbar
+  "#C2185B", // magenta
+  "#7CB342", // verde lima
+  "#5D4037", // café
+  "#00ACC1", // cian
+  "#8E24AA", // violeta
+  "#EF6C00", // naranja
+  "#546E7A", // gris azulado
+  "#D81B60"  // frambuesa
+];
 
 const colorDe = (i, alfa) => {
   const hex = PALETA[i % PALETA.length];
