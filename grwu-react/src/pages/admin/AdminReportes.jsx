@@ -1,11 +1,13 @@
 // AdminReportes.jsx - Panel de reportes con gráficos (chart.js).
 // Muestra: ventas reales y meta mensual, top 3 de productos, ventas por mes (barras)
 // y ventas por categoría (torta). Los cálculos están en utils/reportes.js.
+// Los datos salen de las boletas de ms-boletas (MySQL) y de las categorías de ms-catalogo;
+// nada de localStorage. Cada ítem de la boleta trae el slug de su categoría.
 
-import { useMemo } from 'react';
-import { listarOrdenes } from '../../data/ordenesData';
-import { obtenerProducto } from '../../data/productosData';
-import { obtenerCategoriaPorSlug } from '../../data/categoriasData';
+import { useEffect, useMemo, useState } from 'react';
+import { listarBoletas } from '../../services/boletas.js';
+import { listarCategorias } from '../../services/categorias.js';
+import { normalizarError } from '../../services/adapters.js';
 import { formatearCLP } from '../../data/carritoData';
 import GraficoChart from '../../components/GraficoChart.jsx';
 import {
@@ -19,33 +21,72 @@ import {
 
 const META_MENSUAL = 2000000;
 
-// Nombre de la categoría de un ítem de orden (el ítem guarda el id del producto).
-function categoriaDeItem(item) {
-  const producto = obtenerProducto(item.id);
-  const categoria = producto ? obtenerCategoriaPorSlug(producto.categoria) : null;
-  return categoria ? categoria.nombre : SIN_CATEGORIA;
+// Nombre de la categoría de un ítem: el de ms-catalogo si lo conocemos; si no, el slug que guardó la boleta.
+function nombreCategoria(slug, nombresPorSlug) {
+  if (!slug) return SIN_CATEGORIA;
+  if (nombresPorSlug.has(slug)) return nombresPorSlug.get(slug);
+  return slug.charAt(0).toUpperCase() + slug.slice(1);
 }
 
 const AdminReportes = () => {
+  const [boletas, setBoletas] = useState(null);
+  const [categorias, setCategorias] = useState([]);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let activo = true;
+    listarBoletas()
+      .then((datos) => { if (activo) setBoletas(datos); })
+      .catch((err) => { if (activo) setError(normalizarError(err).mensaje); });
+    // Si las categorías no cargan, el gráfico usa el slug de cada ítem: no es motivo para fallar.
+    listarCategorias()
+      .then((datos) => { if (activo) setCategorias(datos); })
+      .catch(() => {});
+    return () => { activo = false; };
+  }, []);
+
   const reporte = useMemo(() => {
-    const ordenes = listarOrdenes();
+    const ordenes = boletas || [];
+    const nombresPorSlug = new Map(categorias.map((c) => [c.slug, c.nombre]));
     return {
       totalVentas: totalVentas(ordenes),
       totalOrdenes: ordenesDeVenta(ordenes).length,
       masVendidos: productosMasVendidos(ordenes, 3),
       porMes: ventasPorMes(ordenes),
-      porCategoria: ventasPorCategoria(ordenes, categoriaDeItem)
+      porCategoria: ventasPorCategoria(ordenes, (item) => nombreCategoria(item.categoria, nombresPorSlug))
     };
-  }, []);
+  }, [boletas, categorias]);
 
   const avance = Math.min(Math.round((reporte.totalVentas / META_MENSUAL) * 100), 100);
 
+  const encabezado = (
+    <div className="mb-4">
+      <h1 className="h2 fw-bold mb-0" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Reportes</h1>
+      <p className="text-muted mb-0">Resumen de rendimiento de la tienda</p>
+    </div>
+  );
+
+  if (error) {
+    return (
+      <div>
+        {encabezado}
+        <div className="alert alert-warning small">No se pudieron cargar las ventas: {error}</div>
+      </div>
+    );
+  }
+
+  if (boletas === null) {
+    return (
+      <div>
+        {encabezado}
+        <p className="text-muted">Cargando reportes...</p>
+      </div>
+    );
+  }
+
   return (
     <div>
-      <div className="mb-4">
-        <h1 className="h2 fw-bold mb-0" style={{ fontFamily: "'Bebas Neue', sans-serif" }}>Reportes</h1>
-        <p className="text-muted mb-0">Resumen de rendimiento de la tienda</p>
-      </div>
+      {encabezado}
 
       <div className="row g-4">
         {/* Ventas reales */}

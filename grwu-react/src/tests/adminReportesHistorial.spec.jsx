@@ -1,36 +1,18 @@
 // adminReportesHistorial.spec.jsx - Vistas admin "Historial de compras" y "Reportes" (César).
 // Historial: usuario de ms-usuarios y boletas de ms-boletas (servicios mockeados con spyOn).
-// Reportes: las órdenes se siembran en localStorage (aún usan ordenesData); los gráficos usan chart.js.
+// Reportes: boletas de ms-boletas y categorías de ms-catalogo (api.get mockeado); los gráficos usan chart.js.
 import { render, screen, cleanup, within } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import AdminHistorialCompras from "../pages/admin/AdminHistorialCompras.jsx";
 import AdminReportes from "../pages/admin/AdminReportes.jsx";
 import usuariosService from "../services/usuarios.js";
 import boletasService from "../services/boletas.js";
-import { CLAVE_ORDENES, cantidadProductos } from "../data/ordenesData.js";
 import { formatearCLP } from "../data/carritoData.js";
-import { borrar, guardar } from "../data/storage.js";
+import api from "../services/api.js";
 import { CLIENTE, errorApi, errorDeRed } from "./apoyo.jsx";
 
 const RUN_CLIENTE = CLIENTE.run;
 const fecha = (anio, mes) => new Date(anio, mes - 1, 15, 12).toISOString();
-
-// Forma de las órdenes locales (Reportes todavía las lee de ordenesData).
-const orden = (extra) => ({
-  id: "ORD-1", numero: 1, fecha: fecha(2026, 10), usuarioRun: RUN_CLIENTE,
-  cliente: { nombre: "Javiera", apellidos: "Contreras Lara", correo: "javiera.contreras@gmail.com" },
-  direccion: {}, subtotal: 0, envio: 0, total: 0, metodoPago: "credito", estado: "pagada", items: [],
-  ...extra
-});
-
-const ORDENES = [
-  orden({ id: "ORD-1", numero: 1, total: 101000, estado: "pagada",
-    items: [{ id: "p-001", nombre: "Abrigo Largo Paño", precio: 50000, qty: 2 }, { id: "p-002", nombre: "Abrigo Sastronil", precio: 1000, qty: 1 }] }),
-  orden({ id: "ORD-2", numero: 2, fecha: fecha(2026, 9), total: 40000, estado: "entregada",
-    items: [{ id: "p-001", nombre: "Abrigo Largo Paño", precio: 20000, qty: 2 }] }),
-  orden({ id: "ORD-3", numero: 3, total: 77000, estado: "rechazada",
-    items: [{ id: "p-003", nombre: "Producto rechazado", precio: 77000, qty: 1 }] })
-];
 
 // Forma de las boletas que devuelve ms-boletas (cantidad / precioUnitario).
 const boleta = (extra) => ({
@@ -41,11 +23,11 @@ const boleta = (extra) => ({
 
 const BOLETAS = [
   boleta({ id: "ORD-1", total: 101000, estado: "pagada",
-    items: [{ productoId: "p-001", nombre: "Abrigo Largo Paño", precioUnitario: 50000, cantidad: 2 }, { productoId: "p-002", nombre: "Abrigo Sastronil", precioUnitario: 1000, cantidad: 1 }] }),
+    items: [{ productoId: "p-001", nombre: "Abrigo Largo Paño", precioUnitario: 50000, cantidad: 2, categoria: "abrigos" }, { productoId: "p-002", nombre: "Abrigo Sastronil", precioUnitario: 1000, cantidad: 1, categoria: "abrigos" }] }),
   boleta({ id: "ORD-2", fecha: fecha(2026, 9), total: 40000, estado: "entregada",
-    items: [{ productoId: "p-001", nombre: "Abrigo Largo Paño", precioUnitario: 20000, cantidad: 2 }] }),
+    items: [{ productoId: "p-001", nombre: "Abrigo Largo Paño", precioUnitario: 20000, cantidad: 2, categoria: "abrigos" }] }),
   boleta({ id: "ORD-3", total: 77000, estado: "rechazada",
-    items: [{ productoId: "p-003", nombre: "Producto rechazado", precioUnitario: 77000, cantidad: 1 }] })
+    items: [{ productoId: "p-003", nombre: "Producto rechazado", precioUnitario: 77000, cantidad: 1, categoria: "chaquetas" }] })
 ];
 
 const montarHistorial = (run) => render(
@@ -57,12 +39,6 @@ const montarHistorial = (run) => render(
 describe("AdminHistorialCompras", () => {
   beforeEach(() => { spyOn(usuariosService, "obtener").and.resolveTo(CLIENTE); });
   afterEach(() => { cleanup(); });
-
-  it("cantidadProductos suma las unidades (qty) de la orden local", () => {
-    expect(cantidadProductos(ORDENES[0])).toBe(3);
-    expect(cantidadProductos({ items: [] })).toBe(0);
-    expect(cantidadProductos(undefined)).toBe(0);
-  });
 
   it("pide al backend las boletas del RUN de la URL", async () => {
     const porUsuario = spyOn(boletasService, "porUsuario").and.resolveTo(BOLETAS);
@@ -128,39 +104,92 @@ describe("AdminHistorialCompras", () => {
   });
 });
 
-describe("AdminReportes", () => {
-  beforeEach(() => { borrar(CLAVE_ORDENES); });
-  afterEach(() => { cleanup(); });
+const CATEGORIAS = [
+  { id: "c-1", slug: "abrigos", nombre: "Abrigos" },
+  { id: "c-2", slug: "chaquetas", nombre: "Chaquetas" }
+];
 
-  it("sin ventas muestra mensajes en lugar de gráficos", () => {
+// api.get responde según la ruta: /boletas (ms-boletas) o /categorias (ms-catalogo).
+const mockApi = ({ boletas = BOLETAS, categorias = CATEGORIAS } = {}) =>
+  spyOn(api, "get").and.callFake((url) => {
+    if (url === "/boletas") return boletas instanceof Error ? Promise.reject(boletas) : Promise.resolve({ data: boletas });
+    if (url === "/categorias") return categorias instanceof Error ? Promise.reject(categorias) : Promise.resolve({ data: categorias });
+    return Promise.reject(new Error(`Ruta no mockeada: ${url}`));
+  });
+
+describe("AdminReportes", () => {
+  afterEach(() => { cleanup(); window.localStorage.clear(); });
+
+  it("muestra 'Cargando reportes' mientras espera la respuesta", () => {
+    spyOn(api, "get").and.returnValue(new Promise(() => {}));
     render(<AdminReportes />);
-    expect(screen.getByText("Aún no hay ventas registradas.")).toBeTruthy();
+    expect(screen.getByText(/Cargando reportes/)).toBeTruthy();
+  });
+
+  it("pide las boletas a ms-boletas y las categorías a ms-catalogo", async () => {
+    const get = mockApi();
+    render(<AdminReportes />);
+    await screen.findByText("Ventas Reales");
+    const rutas = get.calls.allArgs().map(([url]) => url);
+    expect(rutas).toContain("/boletas");
+    expect(rutas).toContain("/categorias");
+  });
+
+  it("sin ventas muestra mensajes en lugar de gráficos", async () => {
+    mockApi({ boletas: [] });
+    render(<AdminReportes />);
+    expect(await screen.findByText("Aún no hay ventas registradas.")).toBeTruthy();
     expect(screen.getByText("Aún no hay ventas para graficar por mes.")).toBeTruthy();
     expect(screen.getByText("Aún no hay ventas para graficar por categoría.")).toBeTruthy();
     expect(screen.queryAllByRole("img").length).toBe(0);
   });
 
-  it("muestra el total de ventas reales sin contar las órdenes rechazadas", () => {
-    guardar(CLAVE_ORDENES, ORDENES);
+  it("muestra el total de ventas reales sin contar las órdenes rechazadas", async () => {
+    mockApi();
     render(<AdminReportes />);
-    expect(screen.getByText(formatearCLP(141000))).toBeTruthy(); // 101.000 + 40.000
+    expect(await screen.findByText(formatearCLP(141000))).toBeTruthy(); // 101.000 + 40.000
     expect(screen.getByText(/Basado en 2 órdenes/)).toBeTruthy();
   });
 
-  it("el top de productos cuenta unidades (qty): 2 + 2 del abrigo, no 2 líneas", () => {
-    guardar(CLAVE_ORDENES, ORDENES);
+  it("el top de productos cuenta unidades (cantidad): 2 + 2 del abrigo, no 2 líneas", async () => {
+    mockApi();
     render(<AdminReportes />);
-    expect(screen.getByText(/1\. Abrigo Largo Paño/)).toBeTruthy();
+    expect(await screen.findByText(/1\. Abrigo Largo Paño/)).toBeTruthy();
     expect(screen.getByText("4 unidades")).toBeTruthy();
     expect(screen.queryByText(/Producto rechazado/)).toBeNull();
   });
 
-  it("dibuja los dos gráficos: ventas por mes (barras) y ventas por categoría (torta)", () => {
-    guardar(CLAVE_ORDENES, ORDENES);
+  it("dibuja los dos gráficos: ventas por mes (barras) y ventas por categoría (torta)", async () => {
+    mockApi();
     render(<AdminReportes />);
-    expect(screen.getByText("Ventas por mes")).toBeTruthy();
+    expect(await screen.findByText("Ventas por mes")).toBeTruthy();
     expect(screen.getByText("Ventas por categoría")).toBeTruthy();
     expect(screen.getByRole("img", { name: /barras con las ventas por mes/i })).toBeTruthy();
     expect(screen.getByRole("img", { name: /torta con las ventas por categoría/i })).toBeTruthy();
+  });
+
+  it("si las categorías no cargan, igual muestra las ventas (usa el slug del ítem)", async () => {
+    mockApi({ categorias: new Error("catálogo caído") });
+    render(<AdminReportes />);
+    expect(await screen.findByText(formatearCLP(141000))).toBeTruthy();
+    expect(screen.getByRole("img", { name: /torta con las ventas por categoría/i })).toBeTruthy();
+  });
+
+  it("no lee las órdenes viejas de localStorage (esas ya no son la fuente de ventas)", async () => {
+    window.localStorage.setItem("grwu_ordenes", JSON.stringify([
+      { id: "ORD-VIEJA", estado: "pagada", total: 92180, fecha: fecha(2026, 11), items: [{ id: "x", nombre: "Chaqueta Bomber", precio: 46090, qty: 2 }] }
+    ]));
+    mockApi({ boletas: [] });
+    render(<AdminReportes />);
+    expect(await screen.findByText("Aún no hay ventas registradas.")).toBeTruthy();
+    expect(screen.queryByText(formatearCLP(92180))).toBeNull();
+    expect(screen.queryByText(/Chaqueta Bomber/)).toBeNull();
+  });
+
+  it("muestra el error del servidor si no se pueden cargar las boletas", async () => {
+    mockApi({ boletas: errorApi(500, "Servicio no disponible") });
+    render(<AdminReportes />);
+    expect(await screen.findByText(/No se pudieron cargar las ventas/)).toBeTruthy();
+    expect(screen.queryByText("Ventas Reales")).toBeNull();
   });
 });
