@@ -9,3 +9,4 @@ coverage/
 *.iml
 .env
 *.log
+.aider*
