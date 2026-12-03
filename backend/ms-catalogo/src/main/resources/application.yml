@@ -7,7 +7,8 @@ spring:
   datasource:
     url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:grwu_catalogo}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
     username: ${DB_USER:grwu}
-    password: ${DB_PASSWORD:grwu}
+    # Obligatorio: sin DB_PASSWORD el servicio no arranca. No se versionan credenciales.
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: ${DDL_AUTO:update}
@@ -19,13 +20,14 @@ spring:
     time-zone: UTC
 
 jwt:
-  # Debe ser identico en los tres servicios. En la entrega se define por variable de entorno.
-  secret: ${JWT_SECRET:cambiar-por-un-secreto-de-al-menos-32-caracteres}
+  # Obligatorio: sin JWT_SECRET el servicio no arranca. Debe ser identico en los tres
+  # servicios y tener al menos 32 caracteres; no se versiona ningun secreto.
+  secret: ${JWT_SECRET}
   issuer: ${JWT_ISSUER:grwu-auth}
 
 grwu:
-  # Secreto compartido para el endpoint interno de stock que consume ms-boletas.
-  service-key: ${SERVICE_KEY:cambiar-por-una-clave-interna}
+  # Obligatorio: secreto compartido con ms-boletas para el endpoint interno de stock.
+  service-key: ${SERVICE_KEY}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
 
