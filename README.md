@@ -267,6 +267,28 @@ powershell -ExecutionPolicy Bypass -File docs\demo\levantar-demo.ps1 `
 
 El script prepara la base (usuario + tres esquemas), genera `JWT_SECRET` y `SERVICE_KEY` efímeros para esa corrida, abre una ventana por servicio, espera los puertos y verifica que Reportes tenga las boletas de demo. Si ya preparaste la base antes, no necesitas `-AdminUser`/`-AdminPassword`: el script detecta que la app ya puede entrar a los tres esquemas y no modifica nada. Si aún no está preparada y no pasas administrador, lo pedirá por consola.
 
+**Si el PC tiene MySQL 8 instalado pero no conoces la clave de `root`:**
+
+No necesitas esa clave. `docs\demo\mysql-demo.ps1` levanta una segunda instancia de MySQL 8 con su propia carpeta de datos (`C:\Users\Public\GRWU\mysql-demo-data`), en `127.0.0.1:3307`, y arranca la demo contra ella. Usa los mismos binarios de MySQL instalados, pero no toca el servicio, el data dir ni la clave del MySQL existente.
+
+```powershell
+docs\demo\INICIAR_DEMO.cmd
+```
+
+Ese comando crea la base si no existe, prepara `grwu` y los tres esquemas, levanta los microservicios y deja el frontend en `http://localhost:5173`. Si la base de demo ya existe, la reutiliza. Para detener solo esa instancia:
+
+```powershell
+docs\demo\DETENER_DEMO.cmd
+```
+
+Para recrear la base de demo desde cero:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File docs\demo\mysql-demo.ps1 -Reiniciar
+```
+
+La primera vez que se ejecuta en un PC, Maven y `npm install` necesitan internet. Si el PC no tiene, hay que llevar los jars y `node_modules` ya preparados.
+
 ### 4. Swagger
 
 - `http://localhost:8081/swagger-ui/index.html`
