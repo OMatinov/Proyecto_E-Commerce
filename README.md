@@ -9,9 +9,8 @@ Proyecto de comercio electrónico especializado en moda urbana femenina y mascul
 - [Estructura del Proyecto](#-estructura-del-proyecto)
 - [Instalación y Uso](#-instalación-y-uso)
 - [Panel Administrativo](#-panel-administrativo)
-- [Módulos Principales](#-módulos-principales)
 - [Testing](#-testing)
-- [Base de Datos](#-base-de-datos)
+- [Backend y Base de Datos](#backend-y-base-de-datos)
 - [Créditos](#-créditos)
 
 ---
@@ -47,7 +46,9 @@ Proyecto de comercio electrónico especializado en moda urbana femenina y mascul
 | React Router DOM | 7.x | Enrutamiento SPA (Single Page Application) |
 | Bootstrap | 5.x | Framework CSS para diseño responsive |
 | Context API | - | Manejo de estado global (Carrito y Sesión) |
-| LocalStorage | - | Persistencia de datos simulada (sin backend) |
+| Axios | 1.x | Cliente HTTP del frontend hacia `/api/v1` |
+| Spring Boot | 3.x | Backend REST de los tres microservicios (Java 21) |
+| MySQL | 8.x | Base de datos real, un esquema por servicio |
 | Karma + Jasmine | - | Entorno de testing unitario |
 | Testing Library | - | Pruebas de renderizado y eventos en componentes React |
 
@@ -56,22 +57,28 @@ Proyecto de comercio electrónico especializado en moda urbana femenina y mascul
 ## 📁 Estructura del Proyecto
 
 ```text
-grwu-react/
-├── public/                 # Imágenes, íconos y recursos estáticos
-├── src/
-│   ├── components/         # Componentes reutilizables (Layout, BlogCard, ProductCard, etc.)
-│   ├── context/            # Contextos globales (CarritoContext, SesionContext, reducers)
-│   ├── data/               # "Base de datos" simulada y funciones CRUD
-│   ├── pages/              # Vistas públicas y panel de administración
-│   ├── services/           # Lógica de servicios (ej. simulación de pago)
-│   ├── styles/             # Hojas de estilo CSS
-│   ├── tests/              # Pruebas unitarias (Jasmine/Karma)
-│   ├── utils/              # Funciones puras (validaciones, formateos)
-│   ├── App.jsx             # Definición de rutas principales
-│   └── main.jsx            # Punto de entrada y Providers
-├── karma.conf.cjs          # Configuración del entorno de pruebas
-├── package.json            # Dependencias y scripts
-└── vite.config.js          # Configuración de Vite
+/  (raíz del repositorio)
+├── backend/
+│   ├── ms-usuarios/        # :8081  autenticación, usuarios y roles (JWT)
+│   ├── ms-catalogo/        # :8082  productos, categorías y stock
+│   └── ms-boletas/         # :8083  boletas, pagos simulados y semilla de demo
+├── docs/                   # ERS, anexos y material de demo (ver docs/demo)
+└── grwu-react/             # frontend React + Vite
+    ├── public/             # Imágenes, íconos y recursos estáticos
+    ├── src/
+    │   ├── components/     # Componentes reutilizables (Layout, BlogCard, ProductCard, etc.)
+    │   ├── context/        # Contextos globales (CarritoContext, SesionContext, reducers)
+    │   ├── data/           # Datos locales no sensibles (blogs, contactos, catálogo de respaldo)
+    │   ├── pages/          # Vistas públicas y panel de administración
+    │   ├── services/       # Cliente Axios y llamadas a la API REST
+    │   ├── styles/         # Hojas de estilo CSS
+    │   ├── tests/          # Pruebas unitarias (Jasmine/Karma)
+    │   ├── utils/          # Funciones puras (validaciones, formateos)
+    │   ├── App.jsx         # Definición de rutas principales
+    │   └── main.jsx        # Punto de entrada y Providers
+    ├── karma.conf.cjs      # Configuración del entorno de pruebas
+    ├── package.json        # Dependencias y scripts
+    └── vite.config.js      # Configuración de Vite
 ```
 
 ---
@@ -79,8 +86,10 @@ grwu-react/
 ## 🛠️ Instalación y Uso
 
 ### Requisitos Previos
-- Node.js (versión 18 o superior)
-- npm 
+
+- **Frontend:** Node.js `^20.19.0` o `>=22.12.0` (lo exige Vite 8) y npm.
+- **Modo completo (recomendado para la demo):** además, JDK 21, MySQL 8, el cliente `mysql.exe` y los Maven Wrapper incluidos en cada microservicio.
+- **No se usa Docker:** la demo está definida sobre MySQL 8 local. El lanzador crea el usuario y los esquemas automáticamente si tiene credenciales de administrador.
 
 ### Pasos de Instalación
 
@@ -89,7 +98,7 @@ grwu-react/
    git clone https://github.com/OMatinov/Proyecto_E-Commerce
    ```
    ```bash
-   cd grwu-react
+   cd Proyecto_E-Commerce/grwu-react
    ```
 
 2. **Instalar dependencias**
@@ -103,16 +112,20 @@ grwu-react/
    ```
    *El sitio estará disponible en `http://localhost:5173/`*
 
+> **Modo completo:** el frontend necesita los tres microservicios para mostrar productos, usuarios y boletas reales. Sigue la sección [Backend y Base de Datos](#backend-y-base-de-datos) antes de abrir la tienda. Para el PC de la entrega existe un lanzador: `docs\demo\levantar-demo.cmd`.
+
 ### Usuarios por Defecto (Pruebas)
 
-| Rol | Correo | Contraseña |
-|-----|--------|------------|
-| Administrador | katerine.soto@profesor.duoc.cl | 1234 |
-| Administrador | camila.olmedo@duoc.cl | 1234 |
-| Vendedor | matias.fuentes@duoc.cl | 1234 |
-| Cliente | javiera.contreras@gmail.com | 1234 |
+`ms-usuarios` siembra estos 6 usuarios solo si la tabla está vacía. Las contraseñas se guardan con BCrypt; la clave de todas es `1234`.
 
-*(Las contraseñas por defecto son `1234` para facilitar las pruebas en la demo).*
+| Rol | RUN | Correo | Contraseña |
+|-----|-----|--------|------------|
+| Administrador | 190110222 | camila.olmedo@duoc.cl | 1234 |
+| Administrador | 111111111 | katerine.soto@profesor.duoc.cl | 1234 |
+| Vendedor | 172076920 | matias.fuentes@duoc.cl | 1234 |
+| Vendedor | 888888888 | cesar.munoz@gmail.com | 1234 |
+| Cliente | 205558993 | javiera.contreras@gmail.com | 1234 |
+| Cliente | 137954567 | ignacio.reyes@gmail.com | 1234 |
 
 ---
 
@@ -140,9 +153,9 @@ El proyecto incluye una suite de pruebas unitarias configurada con **Karma y Jas
 
 Para ejecutar las pruebas:
 ```bash
-npm run test
+npm run test:coverage
 ```
-*Se abrirá un navegador Chrome en modo invisible (Headless) y se ejecutarán todos los tests (`.spec.js` y `.spec.jsx`).*
+*Ejecuta la suite una sola vez en Chrome Headless (`.spec.js` y `.spec.jsx`) y genera el reporte de cobertura. Evita `npm test` a secas porque queda observando cambios.*
 
 ### Reporte de cobertura (coverage)
 
@@ -158,6 +171,131 @@ Ejecuta todas las pruebas una sola vez, instrumenta el código de `src/` con `ba
 - **lcov:** `coverage/lcov.info` para otras herramientas.
 
 La carpeta `coverage/` se regenera en cada corrida y no se sube al repositorio.
+
+---
+
+## Backend y Base de Datos
+
+La EV3 reemplaza la persistencia en `localStorage` por **tres microservicios Spring Boot** y una base **MySQL 8**. Cada servicio tiene su propio esquema; no hay API Gateway y el frontend llama a cada uno con rutas relativas `/api/v1` a través del proxy de Vite.
+
+### Servicios y puertos
+
+| Servicio | Puerto | Esquema MySQL | Responsabilidad |
+|---|---:|---|---|
+| `ms-usuarios` | 8081 | `grwu_usuarios` | Login, registro, refresh, usuarios y roles |
+| `ms-catalogo` | 8082 | `grwu_catalogo` | Productos, categorías y stock |
+| `ms-boletas` | 8083 | `grwu_boletas` | Boletas, detalles, pago simulado y estados |
+
+### 1. Base de datos
+
+La demo usa **MySQL 8 local** (no Docker). El lanzador `docs\demo\levantar-demo.ps1` prepara la base automáticamente: busca `mysql.exe`, crea los esquemas `grwu_usuarios`, `grwu_catalogo` y `grwu_boletas`, crea el usuario de la app si falta y le da permisos.
+
+**Requisitos:**
+
+1. MySQL 8 instalado y corriendo en `localhost:3306`.
+2. `mysql.exe` en el `PATH` o en una ubicación típica (`C:\Program Files\MySQL\MySQL Server 8.0\bin`, XAMPP, WAMP). Si está en otra ruta, pásala con `-MysqlRuta`.
+3. Un usuario administrador con permiso para crear bases y usuarios (normalmente `root`). Si no lo pasas con `-AdminUser`/`-AdminPassword`, el script lo pedirá de forma interactiva. Si la app ya puede entrar a los tres esquemas, no pide nada y no modifica la base.
+
+**Preparar solo la base (sin levantar servicios):**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File docs\demo\levantar-demo.ps1 `
+  -DbUser grwu -DbPassword grwu `
+  -AdminUser root -AdminPassword "tu-clave-root" `
+  -SoloBaseDatos
+```
+
+Salida esperada: `Base lista: grwu puede usar grwu_usuarios, grwu_catalogo y grwu_boletas.`
+
+**Alternativa manual** si prefieres crear el usuario tú mismo:
+
+```sql
+CREATE DATABASE IF NOT EXISTS grwu_usuarios CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS grwu_catalogo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS grwu_boletas CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'grwu'@'localhost' IDENTIFIED BY 'grwu';
+CREATE USER IF NOT EXISTS 'grwu'@'127.0.0.1' IDENTIFIED BY 'grwu';
+GRANT ALL PRIVILEGES ON grwu_usuarios.* TO 'grwu'@'localhost';
+GRANT ALL PRIVILEGES ON grwu_catalogo.* TO 'grwu'@'localhost';
+GRANT ALL PRIVILEGES ON grwu_boletas.* TO 'grwu'@'localhost';
+GRANT ALL PRIVILEGES ON grwu_usuarios.* TO 'grwu'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON grwu_catalogo.* TO 'grwu'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON grwu_boletas.* TO 'grwu'@'127.0.0.1';
+FLUSH PRIVILEGES;
+```
+
+`ms-usuarios` y `ms-boletas` también pueden crear su esquema al arrancar (`createDatabaseIfNotExist=true`), pero el lanzador crea los tres para que `ms-catalogo` no falle.
+
+### 2. Variables de entorno
+
+Copia los nombres de `.env.example` y expórtalos en la terminal (o configúralos en el run de IntelliJ). Spring Boot **no** lee el archivo `.env` por sí solo. No se versionan secretos.
+
+| Variable | Servicios | Ejemplo | Nota |
+|---|---|---|---|
+| `JWT_SECRET` | los tres | cadena de 32+ caracteres | **Debe ser idéntica** en los tres; si no, `ms-boletas` responde 401 |
+| `DB_HOST` / `DB_PORT` | los tres | `localhost` / `3306` | |
+| `DB_USER` / `DB_PASSWORD` | los tres | `grwu` / `grwu` | |
+| `SERVICE_KEY` | `ms-catalogo` y `ms-boletas` | cadena larga | Clave interna para descontar stock |
+| `SEMILLA_BOLETAS` | `ms-boletas` | `true` | `false` desactiva la semilla de demo |
+| `PASARELA_PROBABILIDAD_RECHAZO` | `ms-boletas` | `0.10` | Pasarela simulada |
+
+### 3. Levantar los servicios
+
+En tres terminales, desde la raíz del repositorio:
+
+```bash
+# 1) Catálogo (primero: siembra 13 categorías y 102 productos)
+cd backend/ms-catalogo && ./mvnw spring-boot:run
+
+# 2) Usuarios (siembra los 6 usuarios de prueba)
+cd backend/ms-usuarios && ./mvnw spring-boot:run
+
+# 3) Boletas (siembra la historia de ventas de demo)
+cd backend/ms-boletas && ./mvnw spring-boot:run
+```
+
+En Windows usa `mvnw.cmd`. Los tres microservicios ya incluyen su Maven Wrapper.
+
+**Atajo para la entrega (Windows):**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File docs\demo\levantar-demo.ps1 `
+  -DbUser grwu -DbPassword grwu `
+  -AdminUser root -AdminPassword "tu-clave-root"
+```
+
+El script prepara la base (usuario + tres esquemas), genera `JWT_SECRET` y `SERVICE_KEY` efímeros para esa corrida, abre una ventana por servicio, espera los puertos y verifica que Reportes tenga las boletas de demo. Si ya preparaste la base antes, no necesitas `-AdminUser`/`-AdminPassword`: el script detecta que la app ya puede entrar a los tres esquemas y no modifica nada. Si aún no está preparada y no pasas administrador, lo pedirá por consola.
+
+### 4. Swagger
+
+- `http://localhost:8081/swagger-ui/index.html`
+- `http://localhost:8082/swagger-ui/index.html`
+- `http://localhost:8083/swagger-ui/index.html`
+
+### 5. Semilla de demostración (idempotente)
+
+Cada servicio carga datos solo si su tabla correspondiente está vacía, así que reiniciar no duplica nada:
+
+| Servicio | Qué siembra | Archivo |
+|---|---|---|
+| `ms-catalogo` | 13 categorías y 102 productos | `src/main/resources/seed/*.json` |
+| `ms-usuarios` | 6 usuarios con clave `1234` (BCrypt) | `SemillaUsuarios.java` |
+| `ms-boletas` | 68 boletas reales de ago–dic 2026, con los 5 estados | `src/main/resources/seed/boletas.json` |
+
+La semilla de boletas está pensada para que **Reportes muestre ventas reales desde un clon limpio**: entre $800.000 y $1.000.000 por mes entre agosto y diciembre de 2026, repartidas entre Javiera e Ignacio. Son ventas ya cerradas: no pasan por la pasarela ni descuentan stock del catálogo actual (las compras en vivo sí lo hacen).
+
+**Para reiniciar la historia de demo:** detén `ms-boletas`, elimina el esquema y vuelve a arrancar.
+
+```sql
+DROP DATABASE IF EXISTS grwu_boletas;
+```
+
+```bash
+cd backend/ms-boletas && ./mvnw spring-boot:run
+```
+
+Para arrancar sin la semilla: `SEMILLA_BOLETAS=false`.
 
 ---
 
