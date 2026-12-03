@@ -1,0 +1,2882 @@
+[
+  {
+    "id": "ORD-20260001",
+    "numero": 20260001,
+    "fecha": "2026-08-12T14:30:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 8990,
+    "envio": 3990,
+    "total": 12980,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-074",
+        "nombre": "Accesorio Cuero Clásico",
+        "imagen": "img/hombre/cinturon1.jpeg",
+        "categoria": "accesorios",
+        "precioUnitario": 8990,
+        "cantidad": 1,
+        "subtotal": 8990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260002",
+    "numero": 20260002,
+    "fecha": "2026-09-20T17:05:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 53860,
+    "envio": 5990,
+    "total": 59850,
+    "despacho": "premium",
+    "metodoPago": "debito",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-087",
+        "nombre": "Polera Estampada",
+        "imagen": "img/hombre/polera3.jpeg",
+        "categoria": "poleras",
+        "precioUnitario": 13490,
+        "cantidad": 2,
+        "subtotal": 26980
+      },
+      {
+        "productoId": "p-052",
+        "nombre": "Short Denim Clásico",
+        "imagen": "img/mujer/short1.png",
+        "categoria": "shorts",
+        "precioUnitario": 17890,
+        "cantidad": 1,
+        "subtotal": 17890
+      },
+      {
+        "productoId": "p-074",
+        "nombre": "Accesorio Cuero Clásico",
+        "imagen": "img/hombre/cinturon1.jpeg",
+        "categoria": "accesorios",
+        "precioUnitario": 8990,
+        "cantidad": 1,
+        "subtotal": 8990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260003",
+    "numero": 20260003,
+    "fecha": "2026-10-08T12:15:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 52480,
+    "envio": 0,
+    "total": 52480,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-033",
+        "nombre": "Falda Plisada",
+        "imagen": "img/mujer/falda1.png",
+        "categoria": "faldas",
+        "precioUnitario": 24990,
+        "cantidad": 1,
+        "subtotal": 24990
+      },
+      {
+        "productoId": "p-050",
+        "nombre": "Polerón Corte Relajado",
+        "imagen": "img/mujer/poleron3.png",
+        "categoria": "polerones",
+        "precioUnitario": 27490,
+        "cantidad": 1,
+        "subtotal": 27490
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260004",
+    "numero": 20260004,
+    "fecha": "2026-11-15T19:40:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 57780,
+    "envio": 0,
+    "total": 57780,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-056",
+        "nombre": "Vestido Casual Verano",
+        "imagen": "img/mujer/vestido1.png",
+        "categoria": "vestidos",
+        "precioUnitario": 32790,
+        "cantidad": 1,
+        "subtotal": 32790
+      },
+      {
+        "productoId": "p-037",
+        "nombre": "Pantalón Jeans Recto",
+        "imagen": "img/mujer/pantalon2.png",
+        "categoria": "pantalones",
+        "precioUnitario": 24990,
+        "cantidad": 1,
+        "subtotal": 24990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260005",
+    "numero": 20260005,
+    "fecha": "2026-12-01T11:00:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 40190,
+    "envio": 3990,
+    "total": 44180,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-099",
+        "nombre": "Zapatillas Runner",
+        "imagen": "img/hombre/zapatilla2.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 40190,
+        "cantidad": 1,
+        "subtotal": 40190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260006",
+    "numero": 20260006,
+    "fecha": "2026-08-03T16:20:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 101380,
+    "envio": 0,
+    "total": 101380,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "rechazada",
+    "motivoRechazo": "Pago rechazado en el reintento.",
+    "items": [
+      {
+        "productoId": "p-001",
+        "nombre": "Abrigo Largo Paño",
+        "imagen": "img/mujer/abrigo1.png",
+        "categoria": "abrigos",
+        "precioUnitario": 50690,
+        "cantidad": 2,
+        "subtotal": 101380
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260007",
+    "numero": 20260007,
+    "fecha": "2026-08-18T13:10:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 43380,
+    "envio": 3990,
+    "total": 47370,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-076",
+        "nombre": "Conjunto Coordinado",
+        "imagen": "img/hombre/conjunto1.jpeg",
+        "categoria": "conjuntos",
+        "precioUnitario": 34390,
+        "cantidad": 1,
+        "subtotal": 34390
+      },
+      {
+        "productoId": "p-074",
+        "nombre": "Accesorio Cuero Clásico",
+        "imagen": "img/hombre/cinturon1.jpeg",
+        "categoria": "accesorios",
+        "precioUnitario": 8990,
+        "cantidad": 1,
+        "subtotal": 8990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260008",
+    "numero": 20260008,
+    "fecha": "2026-09-09T10:45:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 44870,
+    "envio": 3990,
+    "total": 48860,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-087",
+        "nombre": "Polera Estampada",
+        "imagen": "img/hombre/polera3.jpeg",
+        "categoria": "poleras",
+        "precioUnitario": 13490,
+        "cantidad": 2,
+        "subtotal": 26980
+      },
+      {
+        "productoId": "p-052",
+        "nombre": "Short Denim Clásico",
+        "imagen": "img/mujer/short1.png",
+        "categoria": "shorts",
+        "precioUnitario": 17890,
+        "cantidad": 1,
+        "subtotal": 17890
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260009",
+    "numero": 20260009,
+    "fecha": "2026-09-26T18:30:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 65180,
+    "envio": 0,
+    "total": 65180,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "cancelada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-099",
+        "nombre": "Zapatillas Runner",
+        "imagen": "img/hombre/zapatilla2.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 40190,
+        "cantidad": 1,
+        "subtotal": 40190
+      },
+      {
+        "productoId": "p-033",
+        "nombre": "Falda Plisada",
+        "imagen": "img/mujer/falda1.png",
+        "categoria": "faldas",
+        "precioUnitario": 24990,
+        "cantidad": 1,
+        "subtotal": 24990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260010",
+    "numero": 20260010,
+    "fecha": "2026-10-06T09:55:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 120770,
+    "envio": 0,
+    "total": 120770,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "rechazada",
+    "motivoRechazo": "Pago rechazado en el reintento.",
+    "items": [
+      {
+        "productoId": "p-025",
+        "nombre": "Chaqueta Sobrecamisa Denim",
+        "imagen": "img/mujer/chaqueta3.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 43190,
+        "cantidad": 2,
+        "subtotal": 86380
+      },
+      {
+        "productoId": "p-076",
+        "nombre": "Conjunto Coordinado",
+        "imagen": "img/hombre/conjunto1.jpeg",
+        "categoria": "conjuntos",
+        "precioUnitario": 34390,
+        "cantidad": 1,
+        "subtotal": 34390
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260011",
+    "numero": 20260011,
+    "fecha": "2026-10-27T15:25:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 52480,
+    "envio": 5990,
+    "total": 58470,
+    "despacho": "premium",
+    "metodoPago": "debito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-050",
+        "nombre": "Polerón Corte Relajado",
+        "imagen": "img/mujer/poleron3.png",
+        "categoria": "polerones",
+        "precioUnitario": 27490,
+        "cantidad": 1,
+        "subtotal": 27490
+      },
+      {
+        "productoId": "p-037",
+        "nombre": "Pantalón Jeans Recto",
+        "imagen": "img/mujer/pantalon2.png",
+        "categoria": "pantalones",
+        "precioUnitario": 24990,
+        "cantidad": 1,
+        "subtotal": 24990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260012",
+    "numero": 20260012,
+    "fecha": "2026-11-07T12:40:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 50770,
+    "envio": 0,
+    "total": 50770,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-056",
+        "nombre": "Vestido Casual Verano",
+        "imagen": "img/mujer/vestido1.png",
+        "categoria": "vestidos",
+        "precioUnitario": 32790,
+        "cantidad": 1,
+        "subtotal": 32790
+      },
+      {
+        "productoId": "p-074",
+        "nombre": "Accesorio Cuero Clásico",
+        "imagen": "img/hombre/cinturon1.jpeg",
+        "categoria": "accesorios",
+        "precioUnitario": 8990,
+        "cantidad": 2,
+        "subtotal": 17980
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260013",
+    "numero": 20260013,
+    "fecha": "2026-11-21T20:05:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 68580,
+    "envio": 0,
+    "total": 68580,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "cancelada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-001",
+        "nombre": "Abrigo Largo Paño",
+        "imagen": "img/mujer/abrigo1.png",
+        "categoria": "abrigos",
+        "precioUnitario": 50690,
+        "cantidad": 1,
+        "subtotal": 50690
+      },
+      {
+        "productoId": "p-052",
+        "nombre": "Short Denim Clásico",
+        "imagen": "img/mujer/short1.png",
+        "categoria": "shorts",
+        "precioUnitario": 17890,
+        "cantidad": 1,
+        "subtotal": 17890
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260014",
+    "numero": 20260014,
+    "fecha": "2026-12-01T11:35:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 41780,
+    "envio": 3990,
+    "total": 45770,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-056",
+        "nombre": "Vestido Casual Verano",
+        "imagen": "img/mujer/vestido1.png",
+        "categoria": "vestidos",
+        "precioUnitario": 32790,
+        "cantidad": 1,
+        "subtotal": 32790
+      },
+      {
+        "productoId": "p-074",
+        "nombre": "Accesorio Cuero Clásico",
+        "imagen": "img/hombre/cinturon1.jpeg",
+        "categoria": "accesorios",
+        "precioUnitario": 8990,
+        "cantidad": 1,
+        "subtotal": 8990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260015",
+    "numero": 20260015,
+    "fecha": "2026-12-02T16:50:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 49980,
+    "envio": 0,
+    "total": 49980,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-037",
+        "nombre": "Pantalón Jeans Recto",
+        "imagen": "img/mujer/pantalon2.png",
+        "categoria": "pantalones",
+        "precioUnitario": 24990,
+        "cantidad": 2,
+        "subtotal": 49980
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260016",
+    "numero": 20260016,
+    "fecha": "2026-12-03T10:15:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Retiro en tienda",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 40190,
+    "envio": 3990,
+    "total": 44180,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-099",
+        "nombre": "Zapatillas Runner",
+        "imagen": "img/hombre/zapatilla2.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 40190,
+        "cantidad": 1,
+        "subtotal": 40190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260017",
+    "numero": 20260017,
+    "fecha": "2026-08-04T15:10:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 24990,
+    "envio": 3990,
+    "total": 28980,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-033",
+        "nombre": "Falda Plisada",
+        "imagen": "img/mujer/falda1.png",
+        "categoria": "faldas",
+        "precioUnitario": 24990,
+        "cantidad": 1,
+        "subtotal": 24990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260018",
+    "numero": 20260018,
+    "fecha": "2026-08-09T12:35:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 15690,
+    "envio": 3990,
+    "total": 19680,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-090",
+        "nombre": "Polera Esencial",
+        "imagen": "img/hombre/polera6.jpeg",
+        "categoria": "poleras",
+        "precioUnitario": 15690,
+        "cantidad": 1,
+        "subtotal": 15690
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260019",
+    "numero": 20260019,
+    "fecha": "2026-08-15T18:20:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 16390,
+    "envio": 3990,
+    "total": 20380,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-091",
+        "nombre": "Polera Vintage",
+        "imagen": "img/hombre/polera7.jpeg",
+        "categoria": "poleras",
+        "precioUnitario": 16390,
+        "cantidad": 1,
+        "subtotal": 16390
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260020",
+    "numero": 20260020,
+    "fecha": "2026-08-22T11:05:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 17890,
+    "envio": 3990,
+    "total": 21880,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-052",
+        "nombre": "Short Denim Clásico",
+        "imagen": "img/mujer/short1.png",
+        "categoria": "shorts",
+        "precioUnitario": 17890,
+        "cantidad": 1,
+        "subtotal": 17890
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260021",
+    "numero": 20260021,
+    "fecha": "2026-09-03T14:40:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 18590,
+    "envio": 3990,
+    "total": 22580,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-053",
+        "nombre": "Short Cargo",
+        "imagen": "img/mujer/short2.png",
+        "categoria": "shorts",
+        "precioUnitario": 18590,
+        "cantidad": 1,
+        "subtotal": 18590
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260022",
+    "numero": 20260022,
+    "fecha": "2026-09-11T10:25:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 14890,
+    "envio": 3990,
+    "total": 18880,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-089",
+        "nombre": "Polera Relaxed Fit",
+        "imagen": "img/hombre/polera5.jpeg",
+        "categoria": "poleras",
+        "precioUnitario": 14890,
+        "cantidad": 1,
+        "subtotal": 14890
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260023",
+    "numero": 20260023,
+    "fecha": "2026-09-17T19:15:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 24990,
+    "envio": 3990,
+    "total": 28980,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-037",
+        "nombre": "Pantalón Jeans Recto",
+        "imagen": "img/mujer/pantalon2.png",
+        "categoria": "pantalones",
+        "precioUnitario": 24990,
+        "cantidad": 1,
+        "subtotal": 24990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260024",
+    "numero": 20260024,
+    "fecha": "2026-09-24T13:50:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 16590,
+    "envio": 3990,
+    "total": 20580,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-042",
+        "nombre": "Polera Corte Oversize",
+        "imagen": "img/mujer/polera2.png",
+        "categoria": "poleras",
+        "precioUnitario": 16590,
+        "cantidad": 1,
+        "subtotal": 16590
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260025",
+    "numero": 20260025,
+    "fecha": "2026-10-02T16:05:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 27490,
+    "envio": 3990,
+    "total": 31480,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-050",
+        "nombre": "Polerón Corte Relajado",
+        "imagen": "img/mujer/poleron3.png",
+        "categoria": "polerones",
+        "precioUnitario": 27490,
+        "cantidad": 1,
+        "subtotal": 27490
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260026",
+    "numero": 20260026,
+    "fecha": "2026-10-10T11:45:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 32790,
+    "envio": 3990,
+    "total": 36780,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-056",
+        "nombre": "Vestido Casual Verano",
+        "imagen": "img/mujer/vestido1.png",
+        "categoria": "vestidos",
+        "precioUnitario": 32790,
+        "cantidad": 1,
+        "subtotal": 32790
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260027",
+    "numero": 20260027,
+    "fecha": "2026-10-16T15:30:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 15690,
+    "envio": 3990,
+    "total": 19680,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-090",
+        "nombre": "Polera Esencial",
+        "imagen": "img/hombre/polera6.jpeg",
+        "categoria": "poleras",
+        "precioUnitario": 15690,
+        "cantidad": 1,
+        "subtotal": 15690
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260028",
+    "numero": 20260028,
+    "fecha": "2026-10-22T18:55:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 18590,
+    "envio": 3990,
+    "total": 22580,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-053",
+        "nombre": "Short Cargo",
+        "imagen": "img/mujer/short2.png",
+        "categoria": "shorts",
+        "precioUnitario": 18590,
+        "cantidad": 1,
+        "subtotal": 18590
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260029",
+    "numero": 20260029,
+    "fecha": "2026-11-04T12:20:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 40190,
+    "envio": 3990,
+    "total": 44180,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-099",
+        "nombre": "Zapatillas Runner",
+        "imagen": "img/hombre/zapatilla2.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 40190,
+        "cantidad": 1,
+        "subtotal": 40190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260030",
+    "numero": 20260030,
+    "fecha": "2026-11-10T17:35:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 24990,
+    "envio": 3990,
+    "total": 28980,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-033",
+        "nombre": "Falda Plisada",
+        "imagen": "img/mujer/falda1.png",
+        "categoria": "faldas",
+        "precioUnitario": 24990,
+        "cantidad": 1,
+        "subtotal": 24990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260031",
+    "numero": 20260031,
+    "fecha": "2026-11-17T10:50:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 16590,
+    "envio": 5990,
+    "total": 22580,
+    "despacho": "premium",
+    "metodoPago": "credito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-042",
+        "nombre": "Polera Corte Oversize",
+        "imagen": "img/mujer/polera2.png",
+        "categoria": "poleras",
+        "precioUnitario": 16590,
+        "cantidad": 1,
+        "subtotal": 16590
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260032",
+    "numero": 20260032,
+    "fecha": "2026-11-25T14:15:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 24990,
+    "envio": 3990,
+    "total": 28980,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-037",
+        "nombre": "Pantalón Jeans Recto",
+        "imagen": "img/mujer/pantalon2.png",
+        "categoria": "pantalones",
+        "precioUnitario": 24990,
+        "cantidad": 1,
+        "subtotal": 24990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260033",
+    "numero": 20260033,
+    "fecha": "2026-08-02T10:15:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 89280,
+    "envio": 0,
+    "total": 89280,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-069",
+        "nombre": "Chaqueta Windbreaker",
+        "imagen": "img/hombre/chaqueta4.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 48290,
+        "cantidad": 1,
+        "subtotal": 48290
+      },
+      {
+        "productoId": "p-100",
+        "nombre": "Zapatillas Chunky",
+        "imagen": "img/hombre/zapatilla3.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 40990,
+        "cantidad": 1,
+        "subtotal": 40990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260034",
+    "numero": 20260034,
+    "fecha": "2026-08-05T15:40:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 87780,
+    "envio": 0,
+    "total": 87780,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-068",
+        "nombre": "Chaqueta Sobrecamisa Denim",
+        "imagen": "img/hombre/chaqueta3.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 47590,
+        "cantidad": 1,
+        "subtotal": 47590
+      },
+      {
+        "productoId": "p-099",
+        "nombre": "Zapatillas Runner",
+        "imagen": "img/hombre/zapatilla2.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 40190,
+        "cantidad": 1,
+        "subtotal": 40190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260035",
+    "numero": 20260035,
+    "fecha": "2026-08-08T12:05:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 89280,
+    "envio": 0,
+    "total": 89280,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-070",
+        "nombre": "Chaqueta Entallada",
+        "imagen": "img/hombre/chaqueta5.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 49090,
+        "cantidad": 1,
+        "subtotal": 49090
+      },
+      {
+        "productoId": "p-099",
+        "nombre": "Zapatillas Runner",
+        "imagen": "img/hombre/zapatilla2.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 40190,
+        "cantidad": 1,
+        "subtotal": 40190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260036",
+    "numero": 20260036,
+    "fecha": "2026-08-11T18:25:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 87280,
+    "envio": 0,
+    "total": 87280,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-018",
+        "nombre": "Zapatillas Botines",
+        "imagen": "img/mujer/calzado1.png",
+        "categoria": "calzados",
+        "precioUnitario": 44090,
+        "cantidad": 1,
+        "subtotal": 44090
+      },
+      {
+        "productoId": "p-025",
+        "nombre": "Chaqueta Sobrecamisa Denim",
+        "imagen": "img/mujer/chaqueta3.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 43190,
+        "cantidad": 1,
+        "subtotal": 43190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260037",
+    "numero": 20260037,
+    "fecha": "2026-08-14T09:35:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 95380,
+    "envio": 0,
+    "total": 95380,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-023",
+        "nombre": "Chaqueta Bomber",
+        "imagen": "img/mujer/chaqueta1.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 50690,
+        "cantidad": 1,
+        "subtotal": 50690
+      },
+      {
+        "productoId": "p-027",
+        "nombre": "Chaqueta Entallada",
+        "imagen": "img/mujer/chaqueta5.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 44690,
+        "cantidad": 1,
+        "subtotal": 44690
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260038",
+    "numero": 20260038,
+    "fecha": "2026-08-17T16:50:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 90980,
+    "envio": 0,
+    "total": 90980,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-018",
+        "nombre": "Zapatillas Botines",
+        "imagen": "img/mujer/calzado1.png",
+        "categoria": "calzados",
+        "precioUnitario": 44090,
+        "cantidad": 1,
+        "subtotal": 44090
+      },
+      {
+        "productoId": "p-067",
+        "nombre": "Chaqueta Varsity",
+        "imagen": "img/hombre/chaqueta2.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 46890,
+        "cantidad": 1,
+        "subtotal": 46890
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260039",
+    "numero": 20260039,
+    "fecha": "2026-08-20T13:10:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 89080,
+    "envio": 0,
+    "total": 89080,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-024",
+        "nombre": "Chaqueta Varsity",
+        "imagen": "img/mujer/chaqueta2.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 51490,
+        "cantidad": 1,
+        "subtotal": 51490
+      },
+      {
+        "productoId": "p-031",
+        "nombre": "Conjunto Dos Piezas",
+        "imagen": "img/mujer/conjunto3.png",
+        "categoria": "conjuntos",
+        "precioUnitario": 37590,
+        "cantidad": 1,
+        "subtotal": 37590
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260040",
+    "numero": 20260040,
+    "fecha": "2026-08-23T19:45:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 94380,
+    "envio": 0,
+    "total": 94380,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-066",
+        "nombre": "Chaqueta Bomber",
+        "imagen": "img/hombre/chaqueta1.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 46090,
+        "cantidad": 1,
+        "subtotal": 46090
+      },
+      {
+        "productoId": "p-069",
+        "nombre": "Chaqueta Windbreaker",
+        "imagen": "img/hombre/chaqueta4.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 48290,
+        "cantidad": 1,
+        "subtotal": 48290
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260041",
+    "numero": 20260041,
+    "fecha": "2026-09-02T11:20:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 87480,
+    "envio": 0,
+    "total": 87480,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-002",
+        "nombre": "Abrigo Sastronil",
+        "imagen": "img/mujer/abrigo2.png",
+        "categoria": "abrigos",
+        "precioUnitario": 51390,
+        "cantidad": 1,
+        "subtotal": 51390
+      },
+      {
+        "productoId": "p-029",
+        "nombre": "Conjunto Coordinado",
+        "imagen": "img/mujer/conjunto1.png",
+        "categoria": "conjuntos",
+        "precioUnitario": 36090,
+        "cantidad": 1,
+        "subtotal": 36090
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260042",
+    "numero": 20260042,
+    "fecha": "2026-09-05T10:15:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 85580,
+    "envio": 0,
+    "total": 85580,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-061",
+        "nombre": "Vestido Boho",
+        "imagen": "img/mujer/vestido7.png",
+        "categoria": "vestidos",
+        "precioUnitario": 36490,
+        "cantidad": 1,
+        "subtotal": 36490
+      },
+      {
+        "productoId": "p-070",
+        "nombre": "Chaqueta Entallada",
+        "imagen": "img/hombre/chaqueta5.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 49090,
+        "cantidad": 1,
+        "subtotal": 49090
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260043",
+    "numero": 20260043,
+    "fecha": "2026-09-08T15:40:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 88980,
+    "envio": 0,
+    "total": 88980,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-003",
+        "nombre": "Abrigo Oversize Invierno",
+        "imagen": "img/mujer/abrigo3.png",
+        "categoria": "abrigos",
+        "precioUnitario": 52090,
+        "cantidad": 1,
+        "subtotal": 52090
+      },
+      {
+        "productoId": "p-030",
+        "nombre": "Conjunto Deportivo",
+        "imagen": "img/mujer/conjunto2.png",
+        "categoria": "conjuntos",
+        "precioUnitario": 36890,
+        "cantidad": 1,
+        "subtotal": 36890
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260044",
+    "numero": 20260044,
+    "fecha": "2026-09-11T12:05:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 94580,
+    "envio": 0,
+    "total": 94580,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-021",
+        "nombre": "Zapatillas Oxford",
+        "imagen": "img/mujer/calzado4.png",
+        "categoria": "calzados",
+        "precioUnitario": 46290,
+        "cantidad": 1,
+        "subtotal": 46290
+      },
+      {
+        "productoId": "p-069",
+        "nombre": "Chaqueta Windbreaker",
+        "imagen": "img/hombre/chaqueta4.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 48290,
+        "cantidad": 1,
+        "subtotal": 48290
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260045",
+    "numero": 20260045,
+    "fecha": "2026-09-14T18:25:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 95180,
+    "envio": 0,
+    "total": 95180,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-066",
+        "nombre": "Chaqueta Bomber",
+        "imagen": "img/hombre/chaqueta1.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 46090,
+        "cantidad": 1,
+        "subtotal": 46090
+      },
+      {
+        "productoId": "p-070",
+        "nombre": "Chaqueta Entallada",
+        "imagen": "img/hombre/chaqueta5.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 49090,
+        "cantidad": 1,
+        "subtotal": 49090
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260046",
+    "numero": 20260046,
+    "fecha": "2026-09-17T09:35:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 85480,
+    "envio": 0,
+    "total": 85480,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-024",
+        "nombre": "Chaqueta Varsity",
+        "imagen": "img/mujer/chaqueta2.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 51490,
+        "cantidad": 1,
+        "subtotal": 51490
+      },
+      {
+        "productoId": "p-096",
+        "nombre": "Polerón Oversize",
+        "imagen": "img/hombre/poleron6.jpeg",
+        "categoria": "polerones",
+        "precioUnitario": 33990,
+        "cantidad": 1,
+        "subtotal": 33990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260047",
+    "numero": 20260047,
+    "fecha": "2026-09-20T16:50:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 91080,
+    "envio": 0,
+    "total": 91080,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-019",
+        "nombre": "Zapatillas Zapatillas Retro",
+        "imagen": "img/mujer/calzado2.png",
+        "categoria": "calzados",
+        "precioUnitario": 44790,
+        "cantidad": 1,
+        "subtotal": 44790
+      },
+      {
+        "productoId": "p-021",
+        "nombre": "Zapatillas Oxford",
+        "imagen": "img/mujer/calzado4.png",
+        "categoria": "calzados",
+        "precioUnitario": 46290,
+        "cantidad": 1,
+        "subtotal": 46290
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260048",
+    "numero": 20260048,
+    "fecha": "2026-10-02T13:10:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 95280,
+    "envio": 0,
+    "total": 95280,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-022",
+        "nombre": "Zapatillas Plataforma",
+        "imagen": "img/mujer/calzado5.png",
+        "categoria": "calzados",
+        "precioUnitario": 46990,
+        "cantidad": 1,
+        "subtotal": 46990
+      },
+      {
+        "productoId": "p-069",
+        "nombre": "Chaqueta Windbreaker",
+        "imagen": "img/hombre/chaqueta4.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 48290,
+        "cantidad": 1,
+        "subtotal": 48290
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260049",
+    "numero": 20260049,
+    "fecha": "2026-10-05T19:45:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 93780,
+    "envio": 0,
+    "total": 93780,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-027",
+        "nombre": "Chaqueta Entallada",
+        "imagen": "img/mujer/chaqueta5.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 44690,
+        "cantidad": 1,
+        "subtotal": 44690
+      },
+      {
+        "productoId": "p-070",
+        "nombre": "Chaqueta Entallada",
+        "imagen": "img/hombre/chaqueta5.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 49090,
+        "cantidad": 1,
+        "subtotal": 49090
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260050",
+    "numero": 20260050,
+    "fecha": "2026-10-08T11:20:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 97280,
+    "envio": 0,
+    "total": 97280,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-066",
+        "nombre": "Chaqueta Bomber",
+        "imagen": "img/hombre/chaqueta1.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 46090,
+        "cantidad": 1,
+        "subtotal": 46090
+      },
+      {
+        "productoId": "p-073",
+        "nombre": "Chaqueta Cuero Sintético",
+        "imagen": "img/hombre/chaqueta8.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 51190,
+        "cantidad": 1,
+        "subtotal": 51190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260051",
+    "numero": 20260051,
+    "fecha": "2026-10-11T10:15:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 96980,
+    "envio": 0,
+    "total": 96980,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-001",
+        "nombre": "Abrigo Largo Paño",
+        "imagen": "img/mujer/abrigo1.png",
+        "categoria": "abrigos",
+        "precioUnitario": 50690,
+        "cantidad": 1,
+        "subtotal": 50690
+      },
+      {
+        "productoId": "p-021",
+        "nombre": "Zapatillas Oxford",
+        "imagen": "img/mujer/calzado4.png",
+        "categoria": "calzados",
+        "precioUnitario": 46290,
+        "cantidad": 1,
+        "subtotal": 46290
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260052",
+    "numero": 20260052,
+    "fecha": "2026-10-14T15:40:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 93880,
+    "envio": 0,
+    "total": 93880,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-028",
+        "nombre": "Chaqueta Oversize",
+        "imagen": "img/mujer/chaqueta6.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 45390,
+        "cantidad": 1,
+        "subtotal": 45390
+      },
+      {
+        "productoId": "p-098",
+        "nombre": "Zapatillas Urban Low",
+        "imagen": "img/hombre/zapatilla1.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 48490,
+        "cantidad": 1,
+        "subtotal": 48490
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260053",
+    "numero": 20260053,
+    "fecha": "2026-10-17T12:05:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 90780,
+    "envio": 0,
+    "total": 90780,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-026",
+        "nombre": "Chaqueta Windbreaker",
+        "imagen": "img/mujer/chaqueta4.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 43890,
+        "cantidad": 1,
+        "subtotal": 43890
+      },
+      {
+        "productoId": "p-067",
+        "nombre": "Chaqueta Varsity",
+        "imagen": "img/hombre/chaqueta2.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 46890,
+        "cantidad": 1,
+        "subtotal": 46890
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260054",
+    "numero": 20260054,
+    "fecha": "2026-10-20T18:25:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 94480,
+    "envio": 0,
+    "total": 94480,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-027",
+        "nombre": "Chaqueta Entallada",
+        "imagen": "img/mujer/chaqueta5.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 44690,
+        "cantidad": 1,
+        "subtotal": 44690
+      },
+      {
+        "productoId": "p-071",
+        "nombre": "Chaqueta Oversize",
+        "imagen": "img/hombre/chaqueta6.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 49790,
+        "cantidad": 1,
+        "subtotal": 49790
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260055",
+    "numero": 20260055,
+    "fecha": "2026-11-02T09:35:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 87180,
+    "envio": 0,
+    "total": 87180,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-022",
+        "nombre": "Zapatillas Plataforma",
+        "imagen": "img/mujer/calzado5.png",
+        "categoria": "calzados",
+        "precioUnitario": 46990,
+        "cantidad": 1,
+        "subtotal": 46990
+      },
+      {
+        "productoId": "p-099",
+        "nombre": "Zapatillas Runner",
+        "imagen": "img/hombre/zapatilla2.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 40190,
+        "cantidad": 1,
+        "subtotal": 40190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260056",
+    "numero": 20260056,
+    "fecha": "2026-11-05T16:50:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 89280,
+    "envio": 0,
+    "total": 89280,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-025",
+        "nombre": "Chaqueta Sobrecamisa Denim",
+        "imagen": "img/mujer/chaqueta3.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 43190,
+        "cantidad": 1,
+        "subtotal": 43190
+      },
+      {
+        "productoId": "p-066",
+        "nombre": "Chaqueta Bomber",
+        "imagen": "img/hombre/chaqueta1.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 46090,
+        "cantidad": 1,
+        "subtotal": 46090
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260057",
+    "numero": 20260057,
+    "fecha": "2026-11-08T13:10:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 93880,
+    "envio": 0,
+    "total": 93880,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-020",
+        "nombre": "Zapatillas Mocasín",
+        "imagen": "img/mujer/calzado3.png",
+        "categoria": "calzados",
+        "precioUnitario": 45590,
+        "cantidad": 1,
+        "subtotal": 45590
+      },
+      {
+        "productoId": "p-069",
+        "nombre": "Chaqueta Windbreaker",
+        "imagen": "img/hombre/chaqueta4.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 48290,
+        "cantidad": 1,
+        "subtotal": 48290
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260058",
+    "numero": 20260058,
+    "fecha": "2026-11-11T19:45:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 86380,
+    "envio": 0,
+    "total": 86380,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-002",
+        "nombre": "Abrigo Sastronil",
+        "imagen": "img/mujer/abrigo2.png",
+        "categoria": "abrigos",
+        "precioUnitario": 51390,
+        "cantidad": 1,
+        "subtotal": 51390
+      },
+      {
+        "productoId": "p-059",
+        "nombre": "Vestido Frunces",
+        "imagen": "img/mujer/vestido5.png",
+        "categoria": "vestidos",
+        "precioUnitario": 34990,
+        "cantidad": 1,
+        "subtotal": 34990
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260059",
+    "numero": 20260059,
+    "fecha": "2026-11-14T11:20:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 98780,
+    "envio": 0,
+    "total": 98780,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-069",
+        "nombre": "Chaqueta Windbreaker",
+        "imagen": "img/hombre/chaqueta4.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 48290,
+        "cantidad": 1,
+        "subtotal": 48290
+      },
+      {
+        "productoId": "p-072",
+        "nombre": "Chaqueta Cordura",
+        "imagen": "img/hombre/chaqueta7.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 50490,
+        "cantidad": 1,
+        "subtotal": 50490
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260060",
+    "numero": 20260060,
+    "fecha": "2026-11-17T10:15:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 92280,
+    "envio": 0,
+    "total": 92280,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-027",
+        "nombre": "Chaqueta Entallada",
+        "imagen": "img/mujer/chaqueta5.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 44690,
+        "cantidad": 1,
+        "subtotal": 44690
+      },
+      {
+        "productoId": "p-068",
+        "nombre": "Chaqueta Sobrecamisa Denim",
+        "imagen": "img/hombre/chaqueta3.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 47590,
+        "cantidad": 1,
+        "subtotal": 47590
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260061",
+    "numero": 20260061,
+    "fecha": "2026-11-20T15:40:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 94580,
+    "envio": 0,
+    "total": 94580,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-019",
+        "nombre": "Zapatillas Zapatillas Retro",
+        "imagen": "img/mujer/calzado2.png",
+        "categoria": "calzados",
+        "precioUnitario": 44790,
+        "cantidad": 1,
+        "subtotal": 44790
+      },
+      {
+        "productoId": "p-071",
+        "nombre": "Chaqueta Oversize",
+        "imagen": "img/hombre/chaqueta6.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 49790,
+        "cantidad": 1,
+        "subtotal": 49790
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260062",
+    "numero": 20260062,
+    "fecha": "2026-12-02T12:05:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 97480,
+    "envio": 0,
+    "total": 97480,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-022",
+        "nombre": "Zapatillas Plataforma",
+        "imagen": "img/mujer/calzado5.png",
+        "categoria": "calzados",
+        "precioUnitario": 46990,
+        "cantidad": 1,
+        "subtotal": 46990
+      },
+      {
+        "productoId": "p-072",
+        "nombre": "Chaqueta Cordura",
+        "imagen": "img/hombre/chaqueta7.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 50490,
+        "cantidad": 1,
+        "subtotal": 50490
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260063",
+    "numero": 20260063,
+    "fecha": "2026-12-02T18:25:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 88780,
+    "envio": 0,
+    "total": 88780,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-020",
+        "nombre": "Zapatillas Mocasín",
+        "imagen": "img/mujer/calzado3.png",
+        "categoria": "calzados",
+        "precioUnitario": 45590,
+        "cantidad": 1,
+        "subtotal": 45590
+      },
+      {
+        "productoId": "p-025",
+        "nombre": "Chaqueta Sobrecamisa Denim",
+        "imagen": "img/mujer/chaqueta3.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 43190,
+        "cantidad": 1,
+        "subtotal": 43190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260064",
+    "numero": 20260064,
+    "fecha": "2026-12-01T15:40:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 89480,
+    "envio": 0,
+    "total": 89480,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-018",
+        "nombre": "Zapatillas Botines",
+        "imagen": "img/mujer/calzado1.png",
+        "categoria": "calzados",
+        "precioUnitario": 44090,
+        "cantidad": 1,
+        "subtotal": 44090
+      },
+      {
+        "productoId": "p-028",
+        "nombre": "Chaqueta Oversize",
+        "imagen": "img/mujer/chaqueta6.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 45390,
+        "cantidad": 1,
+        "subtotal": 45390
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260065",
+    "numero": 20260065,
+    "fecha": "2026-12-02T09:35:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 92280,
+    "envio": 0,
+    "total": 92280,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-028",
+        "nombre": "Chaqueta Oversize",
+        "imagen": "img/mujer/chaqueta6.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 45390,
+        "cantidad": 1,
+        "subtotal": 45390
+      },
+      {
+        "productoId": "p-067",
+        "nombre": "Chaqueta Varsity",
+        "imagen": "img/hombre/chaqueta2.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 46890,
+        "cantidad": 1,
+        "subtotal": 46890
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260066",
+    "numero": 20260066,
+    "fecha": "2026-12-03T13:10:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 92980,
+    "envio": 0,
+    "total": 92980,
+    "despacho": "estandar",
+    "metodoPago": "credito",
+    "estado": "pagada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-025",
+        "nombre": "Chaqueta Sobrecamisa Denim",
+        "imagen": "img/mujer/chaqueta3.png",
+        "categoria": "chaquetas",
+        "precioUnitario": 43190,
+        "cantidad": 1,
+        "subtotal": 43190
+      },
+      {
+        "productoId": "p-071",
+        "nombre": "Chaqueta Oversize",
+        "imagen": "img/hombre/chaqueta6.jpeg",
+        "categoria": "chaquetas",
+        "precioUnitario": 49790,
+        "cantidad": 1,
+        "subtotal": 49790
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260067",
+    "numero": 20260067,
+    "fecha": "2026-12-01T19:45:00Z",
+    "usuarioRun": "137954567",
+    "cliente": {
+      "nombre": "Ignacio",
+      "apellidos": "Reyes Salinas",
+      "correo": "ignacio.reyes@gmail.com"
+    },
+    "direccion": {
+      "calle": "Pasaje Los Aromos 88",
+      "departamento": "",
+      "indicaciones": "Casa esquina reja verde",
+      "region": "Region del Biobio",
+      "comuna": "Talcahuano"
+    },
+    "subtotal": 92280,
+    "envio": 0,
+    "total": 92280,
+    "despacho": "estandar",
+    "metodoPago": "debito",
+    "estado": "enviada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-003",
+        "nombre": "Abrigo Oversize Invierno",
+        "imagen": "img/mujer/abrigo3.png",
+        "categoria": "abrigos",
+        "precioUnitario": 52090,
+        "cantidad": 1,
+        "subtotal": 52090
+      },
+      {
+        "productoId": "p-099",
+        "nombre": "Zapatillas Runner",
+        "imagen": "img/hombre/zapatilla2.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 40190,
+        "cantidad": 1,
+        "subtotal": 40190
+      }
+    ]
+  },
+  {
+    "id": "ORD-20260068",
+    "numero": 20260068,
+    "fecha": "2026-12-03T16:20:00Z",
+    "usuarioRun": "205558993",
+    "cliente": {
+      "nombre": "Javiera",
+      "apellidos": "Contreras Lara",
+      "correo": "javiera.contreras@gmail.com"
+    },
+    "direccion": {
+      "calle": "Av. Los Carrera 1450",
+      "departamento": "Depto 802",
+      "indicaciones": "Dejar en conserjeria",
+      "region": "Region del Biobio",
+      "comuna": "Concepcion"
+    },
+    "subtotal": 88680,
+    "envio": 0,
+    "total": 88680,
+    "despacho": "estandar",
+    "metodoPago": "transferencia",
+    "estado": "entregada",
+    "motivoRechazo": null,
+    "items": [
+      {
+        "productoId": "p-022",
+        "nombre": "Zapatillas Plataforma",
+        "imagen": "img/mujer/calzado5.png",
+        "categoria": "calzados",
+        "precioUnitario": 46990,
+        "cantidad": 1,
+        "subtotal": 46990
+      },
+      {
+        "productoId": "p-101",
+        "nombre": "Zapatillas Skate",
+        "imagen": "img/hombre/zapatilla4.jpeg",
+        "categoria": "calzados",
+        "precioUnitario": 41690,
+        "cantidad": 1,
+        "subtotal": 41690
+      }
+    ]
+  }
+]

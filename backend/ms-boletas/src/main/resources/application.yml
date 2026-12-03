@@ -22,6 +22,12 @@ pasarela:
   probabilidad-rechazo: ${PASARELA_PROBABILIDAD_RECHAZO:0.10}
   limite-monto: ${PASARELA_LIMITE_MONTO:100000}
 
+# Historia de ventas de demostración (68 boletas de ago-dic 2026).
+# Solo se carga si la tabla de boletas está vacía. Desactivar con SEMILLA_BOLETAS=false.
+semilla:
+  boletas:
+    habilitada: ${SEMILLA_BOLETAS:true}
+
 servicios:
   catalogo:
     url: ${CATALOGO_URL:http://localhost:8082/api/v1}
